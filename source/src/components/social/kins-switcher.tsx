@@ -13,6 +13,7 @@ import { createPortal } from "react-dom";
 import { cn } from "@/lib/format";
 import { BottomSheet } from "./bottom-sheet";
 import { GLASS } from "./glass";
+import kLogo from "./kinsppl-k.png";
 import wordmark from "./kinsocial-wordmark-pill.png";
 
 const PRODUCTS = [
@@ -56,11 +57,7 @@ function Shape({ name }: { name: string }) {
     case "Kinsppl":
       return (
         <svg viewBox="0 0 60 60" className="size-full">
-          {ball(22, 24, 11, "#8fb2ff", "#1d3f9a", "a")}
-          {ball(40, 27, 9, "#c3d4ff", "#3b62c4", "b")}
-          {grad("c", "#4f77e0", "#14307e")}
-          <path d="M6 54c0-10 7.5-17 16-17s16 7 16 17z" fill={`url(#${id}-c)`} />
-          <path d="M30 54c1-8 5.5-13.5 10-13.5S53 46 54 54z" fill="#5b80dc" opacity=".9" />
+          <image href={kLogo.src} x="6.9" y="5" width="46.1" height="50"/>
         </svg>
       );
     case "Kinshop":
