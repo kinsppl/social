@@ -13,7 +13,7 @@ import { SocialTabBar, WriteBar } from "./bottom-bar";
 import { Card, DemoNote, Empty, Head, HeadLink, NoteRow, Pill, PlanCard, Row, Rows, Section, Shot, Small, Swipe, Switch, TextButton, Title } from "./parts";
 import { KinsSwitcher } from "./kins-switcher";
 import { RoomPicture } from "./room";
-import { ProfileCircle, TopBar } from "./top-bar";
+import { GlassCircle, ProfileCircle, TopBar } from "./top-bar";
 
 /** Every screen that is not a room: the logo row, one column of cards, the tab bar. */
 function Page({ children }: { children: ReactNode }) {
@@ -248,9 +248,9 @@ function Chat({ id }: { id: string }) {
     <>
       <main className="mx-auto flex w-full max-w-[640px] flex-col gap-3.5 px-4 pb-[calc(96px+env(safe-area-inset-bottom))]">
         <header className="sticky top-0 z-10 -mx-4 flex items-center gap-3 bg-app/90 px-4 pt-[max(16px,env(safe-area-inset-top))] pb-2 backdrop-blur-md">
-          <button type="button" onClick={() => ui.set({ chat: null })} aria-label="Back" className="kp-ib light">
-            <ArrowLeft className="size-5" aria-hidden />
-          </button>
+          <GlassCircle label="Back" onClick={() => ui.set({ chat: null })}>
+            <ArrowLeft aria-hidden />
+          </GlassCircle>
           <HeadLink id={id} />
           <h1 className="flex-1 text-[20px] leading-[26px] font-semibold">{nameOf(id)}</h1>
           <button type="button" onClick={() => visit(id)} className="b secondary compact">

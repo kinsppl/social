@@ -110,11 +110,11 @@ function Grid({ compact }: { compact?: boolean }) {
     // Three a row; the last row is centred.
     <nav aria-label="Kins products" className="flex flex-wrap justify-center gap-x-2 gap-y-1">
       {PRODUCTS.map((p) => (
-        <a key={p.name} href={p.href} className="flex w-[calc((100%-16px)/3)] flex-col items-center gap-2 rounded-[18px] px-1 py-2.5 hover:bg-white/10 active:opacity-60">
+        <a key={p.name} href={p.href} className="flex w-[calc((100%-16px)/3)] flex-col items-center gap-2 rounded-[18px] px-1 py-2.5 hover:bg-black/[0.04] active:opacity-60">
           <span aria-hidden className={cn(compact ? "size-12" : "size-[60px]", "block drop-shadow-[0_6px_8px_rgb(0_0_0/0.22)]")}>
             <Shape name={p.name} />
           </span>
-          <span className="text-[14px] leading-[18px] font-semibold text-white">{p.name}</span>
+          <span className="text-[14px] leading-[18px] font-semibold text-ink">{p.name}</span>
         </a>
       ))}
     </nav>
@@ -128,8 +128,7 @@ const watchWidth = (fn: () => void) => {
   return () => m.removeEventListener("change", fn);
 };
 
-/** `onDark`: over a dark room the navy logo is hard to see, so it shows in white. */
-export function KinsSwitcher({ onDark }: { onDark?: boolean }) {
+export function KinsSwitcher() {
   const wide = useSyncExternalStore(
     watchWidth,
     () => window.matchMedia(WIDE).matches,
@@ -172,14 +171,14 @@ export function KinsSwitcher({ onDark }: { onDark?: boolean }) {
           const r = e.currentTarget.getBoundingClientRect();
           setAt(at ? null : { top: r.bottom + 10, left: r.left });
         }}
-        className={cn(GLASS, "flex h-11 shrink-0 items-center gap-1.5 rounded-full ps-3.5 pe-2.5")}
+        className={cn(GLASS, "flex h-11 shrink-0 items-center gap-1.5 rounded-full ps-3.5 pe-2.5 active:opacity-70 md:h-12")}
       >
-        <Logo className={onDark ? "brightness-0 invert" : undefined} />
-        <ChevronDown aria-hidden className="size-[18px] text-white" strokeWidth={2.4} />
+        <Logo />
+        <ChevronDown aria-hidden className="size-[18px] text-[#000d33]/70" strokeWidth={2.4} />
       </button>
       {at && wide
         ? createPortal(
-            <div ref={panel} style={at} className="kp-glass-sheet fixed z-[60] w-[360px] rounded-[24px] p-3">
+            <div ref={panel} style={at} className="kp-glass-sheet fixed z-[60] w-[360px] rounded-[24px] bg-[rgb(248_248_252/0.9)]! p-3">
               <Grid compact />
             </div>,
             document.body,

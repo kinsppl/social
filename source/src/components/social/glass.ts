@@ -1,6 +1,5 @@
 /**
- * The Kinsppl liquid glass, copied from Kinsmusic (source/src/components/music/glass.ts). Keep the two the same.
- * A 30% black tint, a thin white edge, a soft inner light and white text. Every glass button uses this.
+ * The Kins light liquid glass: the logo pill and every button in the top row, the same as Kinsmusic
+ * (source/src/components/music/glass.ts). See-through white with navy icons; the look is .kp-glass-light in globals.css.
  */
-export const GLASS =
-  "liquid-glass-clear bg-[rgb(0_0_0/0.3)]! [background-image:linear-gradient(180deg,rgb(255_255_255/0.16),rgb(255_255_255/0.02)_50%,rgb(255_255_255/0.08))]! border-white/40! shadow-[inset_0_0.5px_0.5px_rgb(255_255_255/0.55),0_2px_8px_rgb(0_0_0/0.18)]! text-white";
+export const GLASS = "kp-glass-light active:opacity-70";
