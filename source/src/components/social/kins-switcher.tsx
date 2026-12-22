@@ -13,7 +13,7 @@ import { createPortal } from "react-dom";
 import { cn } from "@/lib/format";
 import { BottomSheet } from "./bottom-sheet";
 import { GLASS } from "./glass";
-import wordmark from "./kinsocial-wordmark.png";
+import wordmark from "./kinsocial-wordmark-pill.png";
 
 const PRODUCTS = [
   { name: "Kinsppl", href: "https://kinsppl.com/" },
@@ -25,7 +25,7 @@ const PRODUCTS = [
 ];
 
 /** The Kinsocial wordmark, with letters the same size as the Kinsmusic one. */
-export const Logo = ({ className }: { className?: string }) => <Image src={wordmark} alt="Kinsocial" className={cn("h-[17px] w-auto md:h-[19px]", className)} priority />;
+export const Logo = ({ className }: { className?: string }) => <Image src={wordmark} alt="Kinsocial" className={cn("h-[27px] w-auto max-[349px]:h-[22px] md:h-[30px]", className)} priority />;
 
 /*
  * Stand-in shapes until the real 3D logos arrive: soft, lit shapes that hint at each product.
@@ -178,7 +178,7 @@ export function KinsSwitcher() {
           const r = e.currentTarget.getBoundingClientRect();
           setAt(at ? null : { top: r.bottom + 10, left: r.left });
         }}
-        className={cn(GLASS, "flex h-11 shrink-0 items-center gap-1.5 rounded-full ps-3.5 pe-2.5 active:opacity-70 md:h-12")}
+        className={cn(GLASS, "flex h-11 shrink-0 items-center gap-1.5 rounded-full ps-3.5 pe-2.5 active:opacity-70 md:h-12 max-[349px]:gap-[3px] max-[349px]:ps-2.5 max-[349px]:pe-1.5")}
       >
         <Logo />
         <ChevronDown aria-hidden className="size-[18px] text-[#000d33]/70" strokeWidth={2.4} />

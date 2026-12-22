@@ -22,7 +22,7 @@ export function App() {
   if (inBrowser) return <Screens />;
   return (
     <main className="grid min-h-dvh place-items-center">
-      <Logo className="h-7! md:h-8!" />
+      <Logo className="h-[46px]! md:h-[53px]!" />
     </main>
   );
 }
