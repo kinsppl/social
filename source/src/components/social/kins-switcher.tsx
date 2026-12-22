@@ -13,7 +13,7 @@ import { createPortal } from "react-dom";
 import { cn } from "@/lib/format";
 import { BottomSheet } from "./bottom-sheet";
 import { GLASS } from "./glass";
-import wordmark from "./kinsocial-wordmark.png";
+import wordmark from "./kinsocial-wordmark-pill.png";
 
 const PRODUCTS = [
   { name: "Kinsppl", href: "https://kinsppl.com/" },
@@ -21,10 +21,11 @@ const PRODUCTS = [
   { name: "Kinshop", href: "https://shop.kinsppl.com/" },
   { name: "Kinspuzzle", href: "https://puzzle.kinsppl.com/" },
   { name: "Kinscoin", href: "https://coin.kinsppl.com/" },
+  { name: "Kinship", href: "https://kinship.kinsppl.com/" },
 ];
 
 /** The Kinsocial wordmark, with letters the same size as the Kinsmusic one. */
-export const Logo = ({ className }: { className?: string }) => <Image src={wordmark} alt="Kinsocial" className={cn("h-[17px] w-auto md:h-[19px]", className)} priority />;
+export const Logo = ({ className }: { className?: string }) => <Image src={wordmark} alt="Kinsocial" className={cn("h-[27px] w-auto max-[349px]:h-[22px] md:h-[30px]", className)} priority />;
 
 /*
  * Stand-in shapes until the real 3D logos arrive: soft, lit shapes that hint at each product.
@@ -88,6 +89,12 @@ function Shape({ name }: { name: string }) {
           {/* A puzzle piece: a square with a knob on top and on the right. */}
           <path d="M10 18h12a6 6 0 1 1 12 0h12v12a6 6 0 1 1 0 12v12H10z" fill={`url(#${id}-a)`} stroke="#3c3489" strokeWidth="1" strokeLinejoin="round" />
           <path d="M14 22h8" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".45" />
+        </svg>
+      );
+    case "Kinship": // two people whose bodies join into one heart
+      return (
+        <svg viewBox="0 0 60 60" className="size-full">
+          <defs><radialGradient id={`${id}-a`} cx="35%" cy="30%" r="75%"><stop offset="0" stopColor="#ffd0a1"/><stop offset="1" stopColor="#e8720c"/></radialGradient></defs><circle cx="17.5" cy="11.5" r="7.5" fill={`url(#${id}-a)`}/><defs><radialGradient id={`${id}-b`} cx="35%" cy="30%" r="75%"><stop offset="0" stopColor="#ffb27a"/><stop offset="1" stopColor="#c2570c"/></radialGradient></defs><circle cx="42.5" cy="11.5" r="7.5" fill={`url(#${id}-b)`}/><defs><linearGradient id={`${id}-c`} gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="36" y2="56"><stop offset="0" stopColor="#ffb066"/><stop offset="1" stopColor="#e8720c"/></linearGradient></defs><defs><linearGradient id={`${id}-d`} gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="36" y2="56"><stop offset="0" stopColor="#ff9450"/><stop offset="1" stopColor="#b34700"/></linearGradient></defs><path d="M30 56C16 47.500 6 39.500 6 31c0-6.500 5-10.500 11-10.500 6 0 10.500 3.500 13 8.500z" fill={`url(#${id}-c)`}/><path d="M30 56c14-8.500 24-16.500 24-25 0-6.500-5-10.500-11-10.500-6 0-10.500 3.500-13 8.500z" fill={`url(#${id}-d)`}/><path d="M11 30c.5-3 2.500-4.700 5.500-5" fill="none" stroke="#fff" strokeWidth="2.500" strokeLinecap="round" opacity=".5"/>
         </svg>
       );
     default:
@@ -171,7 +178,7 @@ export function KinsSwitcher() {
           const r = e.currentTarget.getBoundingClientRect();
           setAt(at ? null : { top: r.bottom + 10, left: r.left });
         }}
-        className={cn(GLASS, "flex h-11 shrink-0 items-center gap-1.5 rounded-full ps-3.5 pe-2.5 active:opacity-70 md:h-12")}
+        className={cn(GLASS, "flex h-11 shrink-0 items-center gap-1.5 rounded-full ps-3.5 pe-2.5 active:opacity-70 md:h-12 max-[349px]:gap-[3px] max-[349px]:ps-2.5 max-[349px]:pe-1.5")}
       >
         <Logo />
         <ChevronDown aria-hidden className="size-[18px] text-[#000d33]/70" strokeWidth={2.4} />
