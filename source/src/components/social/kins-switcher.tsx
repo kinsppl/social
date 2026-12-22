@@ -12,6 +12,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/format";
 import { BottomSheet } from "./bottom-sheet";
+import { GLASS } from "./glass";
 import wordmark from "./kinsocial-wordmark.png";
 
 const PRODUCTS = [
@@ -170,7 +171,7 @@ export function KinsSwitcher() {
           const r = e.currentTarget.getBoundingClientRect();
           setAt(at ? null : { top: r.bottom + 10, left: r.left });
         }}
-        className="glass-pill kp-glass-light relative h-11! gap-1.5! ps-3.5! pe-2.5! text-ink!"
+        className={cn(GLASS, "flex h-11 shrink-0 items-center gap-1.5 rounded-full ps-3.5 pe-2.5 active:opacity-70 md:h-12")}
       >
         <Logo />
         <ChevronDown aria-hidden className="size-[18px] text-[#000d33]/70" strokeWidth={2.4} />

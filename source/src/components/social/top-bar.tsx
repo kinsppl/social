@@ -11,7 +11,7 @@ import { openSheet } from "@/lib/social/store";
  * the profile circle last. On a room it floats over the room; on the other screens it sits on the page.
  */
 
-const round = "grid size-11 shrink-0 place-items-center rounded-full sm:size-12";
+const round = "grid size-11 shrink-0 place-items-center rounded-full md:size-12";
 export const GlassCircle = ({ label, onClick, children, className }: { label: string; onClick: () => void; children: ReactNode; className?: string }) => (
   <button type="button" aria-label={label} onClick={onClick} className={cn(GLASS, round, "[&>svg]:size-[22px]", className)}>
     {children}
@@ -35,7 +35,7 @@ export const GlassPill = ({
     aria-label={label}
     disabled={disabled}
     onClick={onClick}
-    className={cn(GLASS, "flex h-11 min-w-0 items-center gap-2 rounded-full px-4 text-[16px] leading-5 font-semibold disabled:opacity-50 sm:h-12 [&>svg]:shrink-0", className)}
+    className={cn(GLASS, "flex h-11 min-w-0 items-center gap-2 rounded-full px-4 text-[16px] leading-5 font-semibold disabled:opacity-50 md:h-12 [&>svg]:shrink-0", className)}
   >
     {children}
   </button>
