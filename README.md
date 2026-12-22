@@ -17,6 +17,7 @@ Built with the same tools and folders as [Kinsmusic](https://github.com/kinsppl/
 | `src/components/social/glass.ts` | The one liquid glass style. Keep it the same as in Kinsmusic |
 | `src/components/dashboard/section-tabs.tsx` | The sliding tab capsule, shared with Kinsmusic (one addition: the red dot) |
 | `src/components/social/top-bar.tsx`, `bottom-bar.tsx` | The top row and the frosted bar with the tabs |
+| `src/components/social/kins-switcher.tsx` | The logo and the menu of Kinsppl products behind it, the same as in Kinsmusic |
 | `src/components/social/room.tsx` | The room: objects, people, walking, dragging |
 | `src/lib/social/art.ts` | Every drawing: objects, characters, room colours. All original |
 | `src/lib/social/store.ts` | What is saved, and `canSee`, the one check for private things |

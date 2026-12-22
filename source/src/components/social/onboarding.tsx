@@ -8,8 +8,9 @@ import { SONGS } from "@/lib/social/songs";
 import { social, ui } from "@/lib/social/store";
 import { cn } from "@/lib/format";
 import { Hero } from "./hero";
+import { Logo } from "./kins-switcher";
 import { Pill, PickRoomVisibility, PillGrid, Title } from "./parts";
-import { GlassPill, Logo, TopBar } from "./top-bar";
+import { GlassPill, TopBar } from "./top-bar";
 
 /** The first visit: four short steps, and Skip always works. */
 export function Onboarding() {

@@ -73,7 +73,6 @@ import {
   Switch,
   Thing,
 } from "./parts";
-import { SITES } from "./top-bar";
 
 /* Every bottom sheet in Kinsocial. The main button is always black, always last, at the bottom. */
 
@@ -225,7 +224,7 @@ function Content({ sheet }: { sheet: Sheet }) {
 
 /* ------------------------------- Menu and create ------------------------------ */
 
-/** The profile sheet, like Kinsmusic: this site first, then a swipeable row of the other Kinsppl sites. */
+/** The profile sheet. The other Kinsppl sites are behind the logo (kins-switcher.tsx). */
 const Menu = () => (
   <Info title="Menu">
     <Rows>
@@ -233,16 +232,6 @@ const Menu = () => (
       <Row Icon={DoorOpen} label="Who can come in" onClick={swap({ k: "visibility" })} />
       <Row Icon={UsersRound} label="My circle" onClick={swap({ k: "circle" })} />
     </Rows>
-    <nav aria-label="Kinsppl" className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 py-1">
-      {SITES.map(({ name, href, bg, Icon }) => (
-        <a key={name} href={href} className={cn("flex h-32 w-[118px] shrink-0 snap-start flex-col justify-between rounded-[20px] p-3 text-white active:opacity-80", bg)}>
-          <span className="grid size-10 place-items-center rounded-full bg-white/20">
-            <Icon className="size-[22px]" strokeWidth={1.9} aria-hidden />
-          </span>
-          <span className="text-[16px] leading-5 font-semibold">{name}</span>
-        </a>
-      ))}
-    </nav>
   </Info>
 );
 
