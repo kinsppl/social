@@ -6,9 +6,10 @@ import { cn } from "@/lib/format";
 import { THEMES } from "@/lib/social/art";
 import { go, lookThrough, startEdit, surf, toggleSong, undo } from "@/lib/social/actions";
 import { openSheet, personOf, roomClosed, songOf, ui } from "@/lib/social/store";
+import { KinsSwitcher } from "./kins-switcher";
 import { Thing } from "./parts";
 import { Room } from "./room";
-import { GlassCircle, GlassPill, Logo, ProfileCircle, TopBar } from "./top-bar";
+import { GlassCircle, GlassPill, ProfileCircle, TopBar } from "./top-bar";
 
 /** The big coloured stage with the room on it, and the glass buttons that float over it. */
 export function Hero({ owner, top }: { owner: string; /** Replaces the buttons at the top (first visit). */ top?: ReactNode }) {
@@ -119,7 +120,7 @@ function HeroTop({ owner }: { owner: string }) {
   return (
     <TopBar
       floating
-      left={<Logo />}
+      left={<KinsSwitcher />}
       right={
         <>
           <GlassCircle label="Edit my room" onClick={startEdit}>

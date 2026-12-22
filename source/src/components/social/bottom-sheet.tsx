@@ -2,13 +2,28 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { cn } from "@/lib/format";
 
 /**
  * The bottom sheet, the same one as Kinsmusic: it slides up on phones and is a centred card from
  * tablets up. It is a native dialog, so Escape closes it and the keyboard stays inside while it is
  * open. `actions` is the row of buttons that always stays at the bottom, main button last.
  */
-export function BottomSheet({ title, sub, actions, children, onClose }: { title: string; sub?: string; actions?: ReactNode; children: ReactNode; onClose: () => void }) {
+export function BottomSheet({
+  title,
+  sub,
+  actions,
+  children,
+  onClose,
+  glass,
+}: {
+  /** See-through liquid glass, for menus on top of the page. Its title is only read aloud. */ glass?: boolean;
+  title: string;
+  sub?: string;
+  actions?: ReactNode;
+  children: ReactNode;
+  onClose: () => void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -58,16 +73,26 @@ export function BottomSheet({ title, sub, actions, children, onClose }: { title:
       onClick={(event) => {
         if (event.target === dialog.current) onClose();
       }}
-      className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[92dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[28px] bg-app p-0 text-ink shadow-[0_-8px_40px_rgb(0_0_0/0.25)] outline-none backdrop:bg-black/45 md:inset-0 md:m-auto md:h-fit md:max-h-[88dvh] md:max-w-[560px] md:rounded-[28px]"
+      className={cn(
+        "fixed inset-x-0 top-auto bottom-0 m-0 max-h-[92dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[28px] p-0 text-ink shadow-[0_-8px_40px_rgb(0_0_0/0.25)] outline-none md:inset-0 md:m-auto md:h-fit md:max-h-[88dvh] md:max-w-[560px] md:rounded-[28px]",
+        glass ? "kp-glass-sheet backdrop:bg-black/25" : "bg-app backdrop:bg-black/45",
+      )}
     >
-      <SheetHeader onClose={onClose} />
+      <SheetHeader onClose={onClose} glass={glass} />
       <div className="flex flex-col gap-3.5 px-4 pt-2">
-        <header>
-          <h2 className="text-[20px] leading-[26px] font-semibold">{title}</h2>
-          {sub ? <p className="text-[15px] leading-[21px] text-muted">{sub}</p> : null}
-        </header>
+        {glass ? null : (
+          <header>
+            <h2 className="text-[20px] leading-[26px] font-semibold">{title}</h2>
+            {sub ? <p className="text-[15px] leading-[21px] text-muted">{sub}</p> : null}
+          </header>
+        )}
         {children}
-        <div className="sticky bottom-0 z-10 -mx-4 flex gap-2.5 bg-gradient-to-t from-app via-app to-transparent px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]">
+        <div
+          className={cn(
+            "sticky bottom-0 z-10 -mx-4 flex gap-2.5 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]",
+            !glass && "bg-gradient-to-t from-app via-app to-transparent",
+          )}
+        >
           {actions ?? (
             <button type="button" onClick={onClose} className="b primary big flex-1">
               Close
@@ -84,7 +109,7 @@ export function BottomSheet({ title, sub, actions, children, onClose }: { title:
  * anywhere on it moves the sheet with the finger; letting go far enough (or with a quick flick)
  * closes it, otherwise it springs back. This follows Apple's sheets: people expect to swipe down to dismiss.
  */
-export function SheetHeader({ onClose }: { onClose: () => void }) {
+export function SheetHeader({ onClose, glass }: { onClose: () => void; glass?: boolean }) {
   const drag = useRef<{ y: number; t: number; dy: number; el: HTMLElement } | null>(null);
   const settle = (el: HTMLElement, to: string, done?: () => void) => {
     el.style.transition = "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)";
@@ -98,7 +123,7 @@ export function SheetHeader({ onClose }: { onClose: () => void }) {
   return (
     <div
       data-top-bar
-      className="sticky top-0 z-10 flex touch-none items-center justify-center bg-app/90 px-4 pt-3 pb-2 backdrop-blur-md select-none"
+      className={cn("sticky top-0 z-10 flex touch-none items-center justify-center px-4 pt-3 pb-2 select-none", !glass && "bg-app/90 backdrop-blur-md")}
       onPointerDown={(e) => {
         const el = e.currentTarget.closest("dialog");
         if (!el || (e.target as HTMLElement).closest("button")) return;

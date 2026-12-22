@@ -3,10 +3,10 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { syncRoute, stopMusic, waitForKnock } from "@/lib/social/actions";
 import { social, ui } from "@/lib/social/store";
+import { Logo } from "./kins-switcher";
 import { Onboarding } from "./onboarding";
 import { FriendView, HomeView } from "./room-view";
 import { Sheets } from "./sheets";
-import { Logo } from "./top-bar";
 import { ActivityView, ExploreView, InboxView, MeView } from "./views";
 
 const never = () => () => {};
@@ -22,7 +22,7 @@ export function App() {
   if (inBrowser) return <Screens />;
   return (
     <main className="grid min-h-dvh place-items-center">
-      <Logo />
+      <Logo className="h-7! md:h-8!" />
     </main>
   );
 }

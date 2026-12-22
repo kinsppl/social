@@ -11,15 +11,16 @@ import { diaryOf, friends, isBlocked, isFriend, memoriesOf, nameOf, notesOf, ope
 import type { Update } from "@/lib/social/types";
 import { SocialTabBar, WriteBar } from "./bottom-bar";
 import { Card, DemoNote, Empty, Head, HeadLink, NoteRow, Pill, PlanCard, Row, Rows, Section, Shot, Small, Swipe, Switch, TextButton, Title } from "./parts";
+import { KinsSwitcher } from "./kins-switcher";
 import { RoomPicture } from "./room";
-import { Logo, ProfileCircle, TopBar } from "./top-bar";
+import { ProfileCircle, TopBar } from "./top-bar";
 
 /** Every screen that is not a room: the logo row, one column of cards, the tab bar. */
 function Page({ children }: { children: ReactNode }) {
   return (
     <>
       <main className="mx-auto flex w-full max-w-[640px] flex-col gap-3.5 pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(88px+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]">
-        <TopBar left={<Logo />} right={<ProfileCircle />} />
+        <TopBar left={<KinsSwitcher />} right={<ProfileCircle />} />
         {children}
       </main>
       <SocialTabBar />
