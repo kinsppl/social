@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/format";
 import { THEMES } from "@/lib/social/art";
 import { go, lookThrough, startEdit, surf, toggleSong, undo } from "@/lib/social/actions";
-import { openSheet, personOf, roomClosed, songOf, ui } from "@/lib/social/store";
+import { openSheet, personOf, roomClosed, social, songOf, ui } from "@/lib/social/store";
 import { KinsSwitcher } from "./kins-switcher";
 import { Thing } from "./parts";
 import { Room } from "./room";
@@ -68,6 +68,7 @@ const SoundBars = () => (
 
 function HeroTop({ owner }: { owner: string }) {
   const { edit, as } = ui.use();
+  const { lit, me } = social.use();
   if (edit)
     return (
       <TopBar
@@ -120,7 +121,7 @@ function HeroTop({ owner }: { owner: string }) {
   return (
     <TopBar
       floating
-      left={<KinsSwitcher />}
+      left={<KinsSwitcher onDark={!!lit?.me || me.theme === "night"} />}
       right={
         <>
           <GlassCircle label="Edit my room" onClick={startEdit}>
